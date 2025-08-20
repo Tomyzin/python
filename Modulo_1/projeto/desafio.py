@@ -1,7 +1,7 @@
 def add_contato(contatos, nome_contatos="Novo Contato"):
     contato = {"contato": nome_contatos, "favorito": False}
     contatos.append(contato)
-    print(f"{nome_contatos} foi favoritado(a)")
+    print(f"{nome_contatos} foi adicionado(a)")
     return
 
 def ver_contatos(contatos):
