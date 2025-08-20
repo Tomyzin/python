@@ -14,7 +14,7 @@ def ver_contatos(contatos):
 
 def ver_favoritos(contatos):
     print("\nLista de contatos favoritos")
-    favoritos = [c for c in contatos if c["favorito"]]  # filtra apenas os favoritos
+    favoritos = [c for c in contatos if c["favorito"]]
     if not favoritos:
         print("Nenhum contato marcado como favorito.")
     else:
@@ -42,7 +42,6 @@ def marcar_contato_favorito(contatos, indice_contato):
     indice_contato_ajustado = int(indice_contato) - 1
     if indice_contato_ajustado >= 0 and indice_contato_ajustado < len(contatos):
         contato = contatos[indice_contato_ajustado]
-        # Alterna o favorito (liga/desliga)
         contato["favorito"] = not contato["favorito"]
         status = "favorito" if contato["favorito"] else "não favorito"
         print(f"Contato {contato['contato']} agora está marcado como {status}.")
