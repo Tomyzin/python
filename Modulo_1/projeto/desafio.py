@@ -11,6 +11,12 @@ def ver_contatos(contatos):
         nome_contatos = contato["contato"]
         print(f"{indice}, [{status}] {nome_contatos}")
     return
+def atualizar_contato(contatos, indice_contato, novo_nome_contato):
+    indice_contato_ajustado = int(indice_contato) - 1
+    if indice_contato_ajustado >= 0 and indice_contato_ajustado < len(contatos):
+        contatos[indice_contato_ajustado]["contato"] = novo_nome_contato
+        print(f"Contato {indice_contato} atualizado para {novo_nome_contato}")
+    return
 
 
 
@@ -35,3 +41,8 @@ while True:
         add_contato(contatos, nome_contatos)
     elif escolha == "2":
         ver_contatos(contatos)
+    elif escolha == "3":
+        ver_contatos(contatos)
+        indice_contato = input("Digite o numero do contato que deseja atualizar: ")
+        novo_nome = input("Digite o novo nome: ")
+        atualizar_contato(contatos, indice_contato, novo_nome)
