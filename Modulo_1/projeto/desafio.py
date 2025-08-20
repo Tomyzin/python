@@ -78,4 +78,7 @@ while True:
             print(f"Contato {contatos[indice_contato_ajustado]['contato']} marcado como favorito.")
         else:
             print("Indice invalido.")
+    elif escolha == "6":
+        print("Saindo do gerenciador de contatos.")
+        break
 
