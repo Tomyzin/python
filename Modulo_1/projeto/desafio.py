@@ -9,34 +9,39 @@ def ver_contatos(contatos):
     for indice, contato in enumerate(contatos, start=1):
         status = "★" if contato["favorito"] else " "
         nome_contatos = contato["contato"]
-        print(f"{indice}, [{status}] {nome_contatos}")
+        print(f"{indice}. [{status}] {nome_contatos}")
     return
+
 def atualizar_contato(contatos, indice_contato, novo_nome_contato):
     indice_contato_ajustado = int(indice_contato) - 1
-    if indice_contato_ajustado >= 0 and indice_contato_ajustado < len(contatos):
+    if 0 <= indice_contato_ajustado < len(contatos):
         contatos[indice_contato_ajustado]["contato"] = novo_nome_contato
         print(f"Contato {indice_contato} atualizado para {novo_nome_contato}")
+    else:
+        print("Índice inválido.")
     return
 
 def remover_contato(contatos, indice_contato):
     indice_contato_ajustado = int(indice_contato) - 1
-    if indice_contato_ajustado >= 0 and indice_contato_ajustado < len(contatos):
+    if 0 <= indice_contato_ajustado < len(contatos):
         contato_removido = contatos.pop(indice_contato_ajustado)
         print(f"Contato {contato_removido['contato']} removido.")
     else:
-        print("Indice invalido.")
+        print("Índice inválido.")
     return
-def marcar_contato_favorito(contatos, indice_contato):
+
+def alternar_favorito(contatos, indice_contato):
     indice_contato_ajustado = int(indice_contato) - 1
-    if indice_contato_ajustado >= 0 and indice_contato_ajustado < len(contatos):
-        contatos[indice_contato_ajustado]["favorito"] = True
-        print(f"Contato {contatos[indice_contato_ajustado]['contato']} marcado como favorito.")
+    if 0 <= indice_contato_ajustado < len(contatos):
+        contato = contatos[indice_contato_ajustado]
+        contato["favorito"] = not contato["favorito"]
+        if contato["favorito"]:
+            print(f"Contato {contato['contato']} marcado como favorito.")
+        else:
+            print(f"Contato {contato['contato']} removido dos favoritos.")
     else:
-        print("Indice invalido.")
+        print("Índice inválido.")
     return
-
-
-
 
 contatos = []
 
@@ -46,7 +51,7 @@ while True:
     print("2. Ver contatos")
     print("3. Atualizar contato")
     print("4. Remover contato")
-    print("5. Marcar contato como favorito")
+    print("5. Marcar/Desmarcar contato como favorito")
     print("6. Sair")
     
     escolha = input("Digite sua escolha: ")
@@ -57,28 +62,17 @@ while True:
         ver_contatos(contatos)
     elif escolha == "3":
         ver_contatos(contatos)
-        indice_contato = input("Digite o numero do contato que deseja atualizar: ")
+        indice_contato = input("Digite o número do contato que deseja atualizar: ")
         novo_nome = input("Digite o novo nome: ")
         atualizar_contato(contatos, indice_contato, novo_nome)
     elif escolha == "4":
         ver_contatos(contatos)
-        indice_contato = input("Digite o numero do contato que deseja remover: ")
-        indice_contato_ajustado = int(indice_contato) - 1
-        if 0 <= indice_contato_ajustado < len(contatos):
-            contato_removido = contatos.pop(indice_contato_ajustado)
-            print(f"Contato {contato_removido['contato']} removido.")
-        else:
-            print("Indice invalido.")
+        indice_contato = input("Digite o número do contato que deseja remover: ")
+        remover_contato(contatos, indice_contato)
     elif escolha == "5":
         ver_contatos(contatos)
-        indice_contato = input("Digite o numero do contato que deseja marcar como favorito: ")
-        indice_contato_ajustado = int(indice_contato) - 1
-        if 0 <= indice_contato_ajustado < len(contatos):
-            contatos[indice_contato_ajustado]["favorito"] = True
-            print(f"Contato {contatos[indice_contato_ajustado]['contato']} marcado como favorito.")
-        else:
-            print("Indice invalido.")
+        indice_contato = input("Digite o número do contato para marcar/desmarcar favorito: ")
+        alternar_favorito(contatos, indice_contato)
     elif escolha == "6":
         print("Saindo do gerenciador de contatos.")
         break
-
