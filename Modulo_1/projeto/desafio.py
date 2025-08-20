@@ -26,8 +26,14 @@ def remover_contato(contatos, indice_contato):
     else:
         print("Indice invalido.")
     return
-
-
+def marcar_contato_favorito(contatos, indice_contato):
+    indice_contato_ajustado = int(indice_contato) - 1
+    if indice_contato_ajustado >= 0 and indice_contato_ajustado < len(contatos):
+        contatos[indice_contato_ajustado]["favorito"] = True
+        print(f"Contato {contatos[indice_contato_ajustado]['contato']} marcado como favorito.")
+    else:
+        print("Indice invalido.")
+    return
 
 
 
@@ -63,3 +69,13 @@ while True:
             print(f"Contato {contato_removido['contato']} removido.")
         else:
             print("Indice invalido.")
+    elif escolha == "5":
+        ver_contatos(contatos)
+        indice_contato = input("Digite o numero do contato que deseja marcar como favorito: ")
+        indice_contato_ajustado = int(indice_contato) - 1
+        if 0 <= indice_contato_ajustado < len(contatos):
+            contatos[indice_contato_ajustado]["favorito"] = True
+            print(f"Contato {contatos[indice_contato_ajustado]['contato']} marcado como favorito.")
+        else:
+            print("Indice invalido.")
+
