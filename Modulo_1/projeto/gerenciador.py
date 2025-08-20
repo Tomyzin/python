@@ -4,7 +4,7 @@ def adicionar_tarefa(tarefas, nome_tarefa="Nova Tarefa"):
     #completada: indicar se a tarefa ja foi completada ou nao
     tarefa = {"tarefa": nome_tarefa, "completada": False} 
     tarefas.append(tarefa)
-    print(f"Tarefa {nome_tarefa} adicionada com sucesso!")
+    print(f"Tarefa {nome_tarefa} adicionada com sucesso!") # "f" permite inserir variaveis dentro de strings
     return
 
 def ver_tarefas(tarefas):
