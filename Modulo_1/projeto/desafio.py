@@ -3,9 +3,14 @@ def add_contato(contatos, nome_contatos="Novo Contato"):
     contatos.append(contato)
     print(f"{nome_contatos} foi favoritado(a)")
     return
-    
 
-
+def ver_contatos(contatos):
+    print("\nLista de contatos")
+    for indice, contato in enumerate(contatos, start=1):
+        status = "★" if contato["favorito"] else " "
+        nome_contatos = contato["contato"]
+        print(f"{indice}, [{status}] {nome_contatos}")
+    return
 
 
 
@@ -26,5 +31,7 @@ while True:
     
     escolha = input("Digite sua escolha: ")
     if escolha == "1":
-        nome_contato = input("Digite o nome do contato: ")
-        add_contato(contatos, nome_contato)
+        nome_contatos = input("Digite o nome do contato: ")
+        add_contato(contatos, nome_contatos)
+    elif escolha == "2":
+        ver_contatos(contatos)
