@@ -18,6 +18,14 @@ def atualizar_contato(contatos, indice_contato, novo_nome_contato):
         print(f"Contato {indice_contato} atualizado para {novo_nome_contato}")
     return
 
+def remover_contato(contatos, indice_contato):
+    indice_contato_ajustado = int(indice_contato) - 1
+    if indice_contato_ajustado >= 0 and indice_contato_ajustado < len(contatos):
+        contato_removido = contatos.pop(indice_contato_ajustado)
+        print(f"Contato {contato_removido['contato']} removido.")
+    else:
+        print("Indice invalido.")
+    return
 
 
 
@@ -46,3 +54,12 @@ while True:
         indice_contato = input("Digite o numero do contato que deseja atualizar: ")
         novo_nome = input("Digite o novo nome: ")
         atualizar_contato(contatos, indice_contato, novo_nome)
+    elif escolha == "4":
+        ver_contatos(contatos)
+        indice_contato = input("Digite o numero do contato que deseja remover: ")
+        indice_contato_ajustado = int(indice_contato) - 1
+        if 0 <= indice_contato_ajustado < len(contatos):
+            contato_removido = contatos.pop(indice_contato_ajustado)
+            print(f"Contato {contato_removido['contato']} removido.")
+        else:
+            print("Indice invalido.")
